@@ -2,15 +2,10 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Site Institucional | Projeto 3</title>
+    <title>Lucas Neves — Soluções Digitais</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Fonte -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,7 +16,8 @@
 </div>
 
 <header class="header">
-    <h2 class="logo">LOGO</h2>
+    <div class="logo">LN</div>
+
     <nav>
         <a href="#hero">Início</a>
         <a href="#servicos">Serviços</a>
@@ -31,96 +27,128 @@
     </nav>
 </header>
 
+<!-- HERO -->
 <section class="hero" id="hero">
+    <div class="hero-bg-text">DIGITAL</div>
+
     <div class="hero-content">
-        <h1>Construímos soluções digitais modernas</h1>
-        <p>Transformamos ideias em experiências digitais sofisticadas e funcionais.</p>
-        <a href="#contato" class="btn primary">Entre em contato</a>
+        <h1>
+            Soluções digitais que geram resultado.<br>
+            Não apenas presença online.
+        </h1>
+
+        <p>
+            Desenvolvimento, design e estratégia para empresas que querem crescer com consistência.
+        </p>
+
+        <a href="#contato" class="btn primary">Começar projeto</a>
     </div>
 </section>
 
+<!-- SERVIÇOS -->
 <section class="section" id="servicos">
-    <h3>Serviços</h3>
+    <div class="section-header">
+        <h3>Serviços</h3>
+        <p>O que podemos fazer pelo seu negócio</p>
+    </div>
+
     <div class="cards reveal-stagger">
         <div class="card service-card">
-            <i class="fa-solid fa-laptop-code"></i>
             <h4>Desenvolvimento Web</h4>
-            <p>Interfaces modernas, responsivas e intuitivas.</p>
+            <p>Interfaces modernas, rápidas e escaláveis.</p>
         </div>
+
         <div class="card service-card">
-            <i class="fa-solid fa-palette"></i>
             <h4>Design UX/UI</h4>
-            <p>Experiências envolventes e visuais elegantes.</p>
+            <p>Experiências intuitivas focadas no usuário.</p>
         </div>
+
         <div class="card service-card">
-            <i class="fa-solid fa-chart-line"></i>
             <h4>Consultoria Digital</h4>
-            <p>Estratégias para maximizar resultados online.</p>
+            <p>Estratégias para crescimento e conversão.</p>
         </div>
     </div>
 </section>
 
+<!-- EQUIPE -->
 <section class="section" id="equipe">
-    <h3>Equipe</h3>
+    <div class="section-header">
+        <h3>Equipe</h3>
+        <p>Profissionais por trás do projeto</p>
+    </div>
+
     <div class="cards reveal-stagger">
         <div class="card team-card">
-            <img src="assets/team1.jpg" alt="Membro da equipe">
+            <div class="avatar">LN</div>
             <h4>Lucas</h4>
-            <p>Desenvolvedor Front-end</p>
+            <p>Front-end</p>
         </div>
+
         <div class="card team-card">
-            <img src="assets/team2.jpg" alt="Membro da equipe">
+            <div class="avatar">AN</div>
             <h4>Ana</h4>
-            <p>Designer UX/UI</p>
+            <p>UX/UI</p>
         </div>
+
         <div class="card team-card">
-            <img src="assets/team3.jpg" alt="Membro da equipe">
+            <div class="avatar">PD</div>
             <h4>Pedro</h4>
-            <p>Consultor Digital</p>
+            <p>Estratégia</p>
         </div>
     </div>
 </section>
 
+<!-- DEPOIMENTOS -->
 <section class="section" id="depoimentos">
-    <h3>Depoimentos</h3>
+    <div class="section-header">
+        <h3>Depoimentos</h3>
+        <p>O que nossos clientes dizem</p>
+    </div>
+
     <div class="cards reveal-stagger">
         <div class="card testimonial-card">
-            <p>"O trabalho da equipe transformou nosso site e aumentou nossas vendas."</p>
-            <span>- Cliente A</span>
+            <p>“O projeto elevou nosso produto para outro nível.”</p>
+            <span>Cliente A</span>
         </div>
+
         <div class="card testimonial-card">
-            <p>"Profissionalismo, criatividade e atenção aos detalhes."</p>
-            <span>- Cliente B</span>
+            <p>“Equipe extremamente profissional e eficiente.”</p>
+            <span>Cliente B</span>
         </div>
+
         <div class="card testimonial-card">
-            <p>"Superaram nossas expectativas em todos os aspectos."</p>
-            <span>- Cliente C</span>
+            <p>“Resultado acima do esperado em todos os pontos.”</p>
+            <span>Cliente C</span>
         </div>
     </div>
 </section>
 
+<!-- CONTATO -->
 <section class="section" id="contato">
-    <h3>Contato</h3>
+    <div class="section-header">
+        <h3>Vamos conversar</h3>
+        <p>Fale sobre seu projeto</p>
+    </div>
+
     <form class="contact-form reveal">
         <input type="text" placeholder="Nome" required>
         <input type="email" placeholder="Email" required>
         <textarea placeholder="Mensagem" required></textarea>
-        <button type="submit" class="btn primary">Enviar</button>
+
+        <button type="submit" class="btn primary">
+            Enviar mensagem
+        </button>
     </form>
 </section>
 
 <footer>
-    <h2 class="logo">LOGO</h2>
-    <p>© 2026 — Projeto Institucional Premium. Desenvolvido por Lucas.</p>
-    <div class="contact-links">
-        <a href="#"><i class="fa-brands fa-github"></i></a>
-        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="mailto:seuemail@email.com"><i class="fa-solid fa-envelope"></i></a>
-    </div>
+    <div class="logo">LN</div>
+    <p>© 2026 — Lucas Neves</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
