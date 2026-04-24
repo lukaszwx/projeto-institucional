@@ -1,8 +1,9 @@
 :root {
-    --bg: #000;
+    --bg: #0a0a0a;
+    --bg-soft: #111;
+    --border: #1f1f1f;
     --text: #fff;
-    --muted: #b3b3b3;
-    --accent: #1f4bff;
+    --muted: #888;
 }
 
 * {
@@ -17,7 +18,28 @@ body {
     color: var(--text);
 }
 
-/* Loader */
+/* GRID + NOISE */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    z-index: -1;
+}
+
+/* LOADER */
 .loader {
     position: fixed;
     inset: 0;
@@ -27,74 +49,82 @@ body {
     align-items: center;
     z-index: 9999;
 }
+
 .loader-circle {
     width: 50px;
     height: 50px;
+    background: #fff;
     border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1.5s infinite alternate;
-}
-@keyframes pulse {
-    from { transform: scale(1); opacity: .7; }
-    to { transform: scale(1.2); opacity: 1; }
 }
 
-/* Header */
+/* HEADER */
 .header {
     padding: 20px 80px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     position: sticky;
     top: 0;
-    background: #0a0a0a;
+
+    background: rgba(10,10,10,0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
     z-index: 10;
 }
 
 .logo {
-    color: var(--accent);
     font-weight: 600;
-    cursor: pointer;
+    letter-spacing: 1px;
 }
 
-.header nav a {
-    position: relative;
-    color: var(--text);
-    text-decoration: none;
+nav a {
     margin-left: 30px;
-    padding-bottom: 6px;
-}
-.header nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0%;
-    height: 2px;
-    background: var(--accent);
-    transition: width .35s ease;
-}
-.header nav a:hover::after {
-    width: 100%;
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-/* Hero */
-.hero {
-    min-height: 90vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
+nav a:hover {
+    color: var(--text);
 }
-.hero-content h1 {
+
+/* HERO */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    overflow: hidden;
+}
+
+.hero-bg-text {
+    position: absolute;
+    font-size: 15vw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 700px;
+    z-index: 1;
+}
+
+.hero h1 {
     font-size: 3rem;
     margin-bottom: 20px;
 }
-.hero-content p {
+
+.hero p {
     color: var(--muted);
     margin-bottom: 30px;
 }
+
+/* BUTTON */
 .btn {
     padding: 12px 28px;
     border-radius: 8px;
@@ -102,53 +132,84 @@ body {
     cursor: pointer;
     transition: all .3s ease;
 }
+
 .btn.primary {
-    background: var(--accent);
-    color: #fff;
-}
-.btn.primary:hover {
-    box-shadow: 0 12px 28px rgba(31,75,255,.4);
+    background: #fff;
+    color: #000;
 }
 
-/* Sections */
-.section {
-    padding: 80px;
+.btn.primary:hover {
+    transform: translateY(-2px);
 }
-h3 {
-    font-size: 2rem;
+
+/* SECTIONS */
+.section {
+    padding: 100px 80px;
+}
+
+.section-header {
     margin-bottom: 40px;
 }
 
-/* Cards */
+.section-header h3 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: var(--muted);
+}
+
+/* CARDS */
 .cards {
     display: flex;
     gap: 30px;
     flex-wrap: wrap;
 }
+
 .card {
-    background: #0f0f0f;
-    padding: 25px;
-    border-radius: 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-.card i {
-    font-size: 1.5rem;
-    color: var(--accent);
-    margin-bottom: 10px;
-}
-.card img {
-    border-radius: 50%;
-    width: 120px;
-    margin-bottom: 15px;
-}
-.card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(31,75,255,.25);
+    flex: 1;
+    min-width: 220px;
+
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+
+    transition: 0.3s;
 }
 
-/* Form */
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #fff;
+}
+
+/* TEAM */
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin: 0 auto 15px;
+}
+
+/* TESTIMONIAL */
+.testimonial-card p {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.testimonial-card span {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* FORM */
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -156,37 +217,44 @@ h3 {
     max-width: 500px;
     margin: 0 auto;
 }
+
 .contact-form input,
 .contact-form textarea {
-    padding: 12px;
+    padding: 14px;
     border-radius: 8px;
-    border: 1px solid #222;
-    background: #1a1a1a;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
     color: #fff;
 }
-.contact-form button {
-    align-self: flex-start;
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #fff;
 }
 
-/* Footer */
+/* FOOTER */
 footer {
-    padding: 40px;
+    padding: 60px;
     text-align: center;
     color: var(--muted);
 }
-footer .contact-links {
-    margin-top: 15px;
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-}
-footer .contact-links a {
-    color: var(--accent);
-}
 
-/* Mobile */
+/* MOBILE */
 @media (max-width: 768px) {
-    .header nav { display: none; }
-    .cards { flex-direction: column; }
-    .section { padding: 60px 20px; }
+    .header nav {
+        display: none;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
 }
